@@ -55,7 +55,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 <linearGradient id="lfG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5e9150"/><stop offset="1" stop-color="#9cc77f"/></linearGradient>
 <linearGradient id="wrapP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd9e2"/><stop offset="1" stop-color="#f2b4c4"/></linearGradient>
 </defs></svg>
-<canvas id="back"></canvas>
+<canvas id="back" style="will-change:transform"></canvas>
 <main class="stage" id="stage">
 <div class="fit" id="fit"><div class="world" id="world">
 
@@ -85,9 +85,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .intro.top p{margin:0;font:400 70px/1.1 "Great Vibes",cursive;color:var(--plum)}
 .intro.top small{display:block;margin-top:10px;font-size:19px;letter-spacing:.26em;color:var(--plum2)}
 .tap{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 28px;border-radius:30px;border:0;background:#2c7a73;color:#fff;font:600 17px "Be Vietnam Pro",sans-serif;letter-spacing:.06em;cursor:pointer;
-  box-shadow:0 12px 26px rgba(38,72,70,.3);animation:pulse 2.2s ease-in-out infinite}
+  box-shadow:0 12px 26px rgba(38,72,70,.3);animation:pulse 2.2s ease-in-out infinite;will-change:transform}
 .tap:focus-visible{outline:3px solid var(--lav2);outline-offset:4px}
-@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 16px 34px rgba(38,72,70,.4)}}
+@keyframes pulse{50%{transform:scale(1.05)}}
 .opening .seal{transform:scale(1.4) rotate(25deg);opacity:0}
 .opening .env-sprig{opacity:0}
 .opening .env-flap{transform:rotateX(180deg)}
@@ -120,16 +120,16 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
   background:repeating-linear-gradient(0deg,rgba(129,216,208,.075) 0 26px,transparent 26px 52px),repeating-linear-gradient(90deg,rgba(129,216,208,.075) 0 26px,transparent 26px 52px),radial-gradient(ellipse 70% 50% at 50% 35%,#fffdf7,#fbf6ea 85%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 -30px 60px rgba(129,216,208,.16)}
 .cbg::before{content:"";position:absolute;inset:22px;border:2px dashed rgba(58,157,148,.4);border-radius:20px}
-.cbg::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) var(--gx,50%),transparent 65%);opacity:.6}
+.cbg::after{content:"";position:absolute;top:0;bottom:0;left:-100%;width:300%;background:linear-gradient(115deg,transparent 45.5%,rgba(255,255,255,.55) 50%,transparent 54.5%);opacity:.6;translate:calc(var(--gd,0) * .3333%) 0;will-change:translate}
 
 .hello{left:0;right:0;top:22px;text-align:center;font:400 54px/1.2 "Great Vibes",cursive;color:var(--plum);transform:translateZ(80px);clip-path:inset(0 100% 0 0)}
 .pol{left:252px;top:130px;width:360px;height:432px;transform:translateZ(175px) rotate(-4deg);transform-style:preserve-3d}
-.pol-in{position:absolute;inset:0;opacity:0;background:#fff;padding:20px 20px 0;box-shadow:calc(var(--sx,0) * .4px) calc(2px + var(--sy,0) * .4px) 4px rgba(38,72,70,.14),calc(var(--sx,0) * 2.4px) calc(30px + var(--sy,0) * 2.4px) 46px rgba(38,72,70,.26);animation:bob 6s ease-in-out infinite paused}
+.pol-in{position:absolute;inset:0;opacity:0;background:#fff;padding:20px 20px 0;box-shadow:calc(var(--sx,0) * .4px) calc(2px + var(--sy,0) * .4px) 4px rgba(38,72,70,.14),0 30px 46px rgba(38,72,70,.26);animation:bob 6s ease-in-out infinite paused}
 @keyframes bob{50%{transform:translateY(-10px) rotate(1deg)}}
 .pol-art{position:relative;width:320px;height:330px;overflow:hidden}
 .pol-art svg{display:block}
 .dev{position:absolute;inset:0;background:linear-gradient(160deg,#fff,#eef7f5);opacity:1}
-.gloss{position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) var(--gx,50%),transparent 70%)}
+.gloss{position:absolute;top:0;bottom:0;left:-100%;width:300%;background:linear-gradient(120deg,transparent 44%,rgba(255,255,255,.45) 50%,transparent 56%);translate:calc(var(--gd,0) * .3333%) 0;will-change:translate}
 .pol .cap{text-align:center;margin-top:14px;font:600 31px "Dancing Script",cursive;color:#2c7a73;opacity:0}
 .tape{width:120px;height:34px;background:repeating-linear-gradient(45deg,rgba(129,216,208,.72) 0 8px,rgba(255,253,248,.85) 8px 16px);box-shadow:0 1px 2px rgba(38,72,70,.15)}
 .t1{left:220px;top:132px;--r:-38deg;transform:translateZ(187px) rotate(-38deg) scaleX(0)}
@@ -315,7 +315,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .toast.on{opacity:1;translate:-50% 0}
 </style>
 <div class="toast" id="toast">Chạm ảnh, bó hoa, tấm vé để xem bất ngờ</div>
-<canvas id="front"></canvas>
+<canvas id="front" style="will-change:transform"></canvas>
 
 <script>
 {
@@ -440,7 +440,7 @@ addEventListener('deviceorientation', e => {
 const cv = [$('back'), $('front')].map(c => ({ c, x: c.getContext('2d') }));
 let W = 0, H = 0, dpr = 1;
 function resize() {
-  dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
   for (const { c, x } of cv) { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
 }
 addEventListener('resize', resize); resize();
@@ -457,16 +457,24 @@ function star(x, r) {
   for (let i = 0; i < 8; i++) { const q = i * Math.PI / 4, l = i % 2 ? r * .3 : r; x.lineTo(Math.cos(q) * l, Math.sin(q) * l); }
   x.closePath(); x.fill();
 }
+let pa = NaN, pb = NaN;
 function frame(now) {
-  /* tilt easing */
-  const idle = now - last > 2500;
-  const gx = idle ? Math.sin(now / 1700) * 7 : tx, gy = idle ? Math.sin(now / 2300) * 11 : ty;
-  rx += (gx - rx) * .06; ry += (gy - ry) * .06;
-  card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-  card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-  card.style.setProperty('--gx', (50 + ry * 3).toFixed(1) + '%');
-  card.style.setProperty('--sx', (-ry * 1.6).toFixed(2));
-  card.style.setProperty('--sy', (rx * 1.6).toFixed(2));
+  /* tilt easing (skipped while the card is still hidden; only changed values are written) */
+  if (card.classList.contains('show')) {
+    const idle = now - last > 2500;
+    const gx = idle ? Math.sin(now / 1700) * 7 : tx, gy = idle ? Math.sin(now / 2300) * 11 : ty;
+    rx += (gx - rx) * .06; ry += (gy - ry) * .06;
+    const q = (v, k) => Math.round(v * k) / k;
+    const a = q(rx, 20), b = q(ry, 20);
+    if (a !== pa || b !== pb) {
+      pa = a; pb = b;
+      card.style.setProperty('--rx', a + 'deg');
+      card.style.setProperty('--ry', b + 'deg');
+      card.style.setProperty('--gd', q(b * 3, 2));
+      card.style.setProperty('--sx', q(-b * 1.6, 10));
+      card.style.setProperty('--sy', q(a * 1.6, 10));
+    }
+  }
 
   for (const { x } of cv) x.clearRect(0, 0, W, H);
   for (const p of parts) {
@@ -485,7 +493,10 @@ function frame(now) {
   drawBurst(cv[1].x);
   requestAnimationFrame(frame);
 }
-if (reduce) { open(); } else requestAnimationFrame(frame);
+if (reduce) { open(); } else {
+  const go = () => requestAnimationFrame(() => requestAnimationFrame(frame));
+  Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r => setTimeout(r, 1200))]).then(go);
+}
 }
 </script>
 </body>

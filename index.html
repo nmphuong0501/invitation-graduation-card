@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp mời Lễ Tốt Nghiệp Mai Phương</title>
+<meta name="claude:search" content="An animated 3D graduation invitation in pastel Tiffany blue and warm ivory with blush tulips. A sealed envelope opens to reveal a floating polaroid card that flips over to a handwritten note, a wrapped tulip bouquet that bursts into petals when tapped, a ticket with the date and venue, and drifting tulip petals; the card tilts with the pointer for depth. Also known as a digital invitation card, e-invite or thiệp mời online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@600&family=Cormorant+Garamond:wght@600&family=Great+Vibes&family=Lora:ital,wght@1,400;1,500&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--plum:#2b3638;--plum2:#2c7a73;--lav:#3a9d94;--lav2:#81d8d0;--paper:#fffdf8;--bg:#f3efe3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 40%,#fffaf0,var(--bg) 75%);color:var(--plum);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card .pol-in,.card .hello,.card .tape,.card .bunch>div,.card .ttl *,.card .ticket-w,.card .foot,.card .tshadow,.card .cap{opacity:1!important;clip-path:none!important;transform:none!important}.card .dev{opacity:0!important}}
+</style>
+</head>
+<body>
+
+<style>
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#back{z-index:0}#front{z-index:5}
+.stage{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 12px max(12px,env(safe-area-inset-bottom));user-select:none}
+.fit{position:relative;flex:none;touch-action:none}
+.world{position:absolute;left:0;top:0;width:864px;height:1152px;transform-origin:0 0;perspective:1150px;perspective-origin:50% 42%}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="tpF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fde4ea"/><stop offset=".55" stop-color="#f7b3c5"/><stop offset="1" stop-color="#ec8aa6"/></linearGradient>
+<linearGradient id="tpM" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f9cdd8"/><stop offset="1" stop-color="#e57c9a"/></linearGradient>
+<linearGradient id="twF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#eef3d6"/><stop offset=".35" stop-color="#fffdf6"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="twM" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e3ecc6"/><stop offset="1" stop-color="#f6f1e4"/></linearGradient>
+<linearGradient id="tlF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fdeef1"/><stop offset="1" stop-color="#f5c6d2"/></linearGradient>
+<linearGradient id="lfG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5e9150"/><stop offset="1" stop-color="#9cc77f"/></linearGradient>
+<linearGradient id="wrapP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd9e2"/><stop offset="1" stop-color="#f2b4c4"/></linearGradient>
+</defs></svg>
+<canvas id="back"></canvas>
+<main class="stage" id="stage">
+<div class="fit" id="fit"><div class="world" id="world">
+
+<style>
+/* ---------- envelope ---------- */
+.env{position:absolute;left:112px;top:330px;width:640px;height:430px;perspective:1200px;transition:transform 1s cubic-bezier(.5,0,.75,0),opacity .8s;cursor:pointer;animation:hover 4s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-12px) rotate(-.6deg)}}
+.env-back{position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);background:linear-gradient(160deg,#b7e7e1,#97dcd4)}
+.env-letter{position:absolute;z-index:1;z-index:1;z-index:1;z-index:1;left:34px;right:34px;top:26px;height:360px;border-radius:10px;background:var(--paper);box-shadow:0 -4px 14px rgba(38,72,70,.15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+.env-letter b{font:400 64px/1 "Great Vibes",cursive;color:var(--plum)}
+.env-letter span{margin-top:8px;font-size:15px;letter-spacing:.2em;color:var(--plum2)}
+.env-front{position:absolute;inset:0;z-index:2;z-index:2;z-index:2;z-index:2;border-radius:16px;background:linear-gradient(170deg,#d3f0ec,#bde8e2);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+  box-shadow:inset 0 -2px 0 rgba(255,255,255,.4)}
+.env-front::before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.6%,rgba(58,157,148,.28) 50%,transparent 50.4%),linear-gradient(-32deg,transparent 49.6%,rgba(58,157,148,.28) 50%,transparent 50.4%)}
+.env-flap{position:absolute;left:0;top:0;width:100%;height:250px;transform-origin:50% 0;transition:transform .8s cubic-bezier(.4,0,.2,1);z-index:3}
+.env-flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#a6e1d9,#cdeee9);border-radius:16px 16px 0 0}
+.seal{position:absolute;left:50%;top:250px;width:104px;height:104px;margin:-60px 0 0 -52px;border-radius:50%;z-index:4;
+  background:radial-gradient(circle at 38% 32%,#f6c6d0,#e094a6 55%,#c26f86);box-shadow:0 6px 14px rgba(38,72,70,.35),inset 0 0 0 6px rgba(255,255,255,.08),inset 0 -6px 10px rgba(0,0,0,.18);
+  display:grid;place-items:center;transition:transform .35s cubic-bezier(.5,-.6,.7,1),opacity .35s}
+.seal::after{content:"";position:absolute;inset:11px;border-radius:50%;border:1.5px solid #d4b98a;opacity:.9}
+.seal b{font:400 44px/1 "Great Vibes",cursive;color:#fffaf5;text-shadow:0 1px 0 rgba(0,0,0,.25);transform:translate(2px,4px)}
+.env-sprig{position:absolute;left:350px;top:170px;z-index:5;transform:rotate(28deg);transition:opacity .3s}
+.env-shadow{position:absolute;left:60px;right:60px;bottom:-46px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(38,72,70,.25),transparent)}
+.intro{position:absolute;left:0;right:0;text-align:center;transition:opacity .5s,transform .6s}
+.intro.top{top:150px}
+.intro.top p{margin:0;font:400 70px/1.1 "Great Vibes",cursive;color:var(--plum)}
+.intro.top small{display:block;margin-top:10px;font-size:19px;letter-spacing:.26em;color:var(--plum2)}
+.tap{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 28px;border-radius:30px;border:0;background:#2c7a73;color:#fff;font:600 17px "Be Vietnam Pro",sans-serif;letter-spacing:.06em;cursor:pointer;
+  box-shadow:0 12px 26px rgba(38,72,70,.3);animation:pulse 2.2s ease-in-out infinite}
+.tap:focus-visible{outline:3px solid var(--lav2);outline-offset:4px}
+@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 16px 34px rgba(38,72,70,.4)}}
+.opening .seal{transform:scale(1.4) rotate(25deg);opacity:0}
+.opening .env-sprig{opacity:0}
+.opening .env-flap{transform:rotateX(180deg)}
+.lifted .env-flap{z-index:0}
+.lifted .env-letter{transform:translateY(-190px)}
+.leaving{transform:translateY(900px) rotateX(40deg) rotate(8deg)!important;opacity:0;animation:none}
+.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+</style>
+<div class="intro top" id="introTop"><p>Thiệp mời tốt nghiệp</p><small>GỬI BẠN THÂN MẾN</small></div>
+<div class="env" id="env" role="button" tabindex="-1" aria-label="Mở thiệp">
+  <div class="env-shadow"></div>
+  <div class="env-back"></div>
+  <div class="env-letter"><b>Mai Phương</b><span>LỄ TỐT NGHIỆP · 2027</span></div>
+  <div class="env-front"></div>
+  <div class="env-flap"><i></i></div>
+  <div class="seal"><b>MP</b></div>
+  <div class="env-sprig"><svg width="170" height="170" viewBox="-85 -160 170 170" aria-hidden="true"><g transform="translate(-2.0,0.0) rotate(-24.0)"><path d="M0 0 C-12.8 -24.0 -14.1 -56.0 -2.6 -80.0 C-3.8 -48.0 -1.9 -24.0 0 0Z" fill="url(#lfG)"/><path d="M0 0 Q-5.8 -44.0 -2.6 -80.0" stroke="#4f7f43" stroke-width="1" fill="none"/></g><g transform="translate(2.0,0.0) rotate(26.0)"><path d="M0 0 C11.2 -21.0 12.3 -49.0 2.2 -70.0 C3.4 -42.0 1.7 -21.0 0 0Z" fill="url(#lfG)"/><path d="M0 0 Q5.0 -38.5 2.2 -70.0" stroke="#4f7f43" stroke-width="1" fill="none"/></g><path d="M0.0,0.0 L-1.8,-5.3 L-3.6,-10.6 L-5.4,-15.9 L-7.3,-21.2 L-9.2,-26.4 L-11.2,-31.7 L-13.3,-36.9 L-15.3,-42.1 L-17.5,-47.3 L-19.6,-52.4 L-21.8,-57.6 L-24.1,-62.7 L-26.4,-67.8 L-28.8,-72.9 L-31.2,-78.0 L-33.6,-83.1 L-36.1,-88.1 L-38.6,-93.1 L-41.2,-98.1 L-43.8,-103.1" stroke="#6f9d5a" stroke-width="3.0" fill="none" stroke-linecap="round"/><g transform="translate(-43.8,-103.1) rotate(-23.0)"><g transform="scale(1.35)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e98aa5"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e98aa5"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#tpM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tpF)" stroke="#df7f9b" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M0.0,0.0 L0.5,-6.7 L1.1,-13.5 L1.7,-20.2 L2.5,-26.9 L3.3,-33.6 L4.1,-40.3 L5.1,-47.0 L6.1,-53.7 L7.2,-60.3 L8.4,-67.0 L9.6,-73.6 L10.9,-80.3 L12.3,-86.9 L13.8,-93.5 L15.3,-100.1 L16.9,-106.7 L18.6,-113.2 L20.4,-119.8 L22.2,-126.3 L24.1,-132.8" stroke="#6f9d5a" stroke-width="3.0" fill="none" stroke-linecap="round"/><g transform="translate(24.1,-132.8) rotate(10.3)"><g transform="scale(1.35)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#twM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#twF)" stroke="#d9d2b8" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M0.0,0.0 L2.0,-4.6 L4.0,-9.2 L6.0,-13.8 L7.9,-18.4 L9.8,-23.0 L11.7,-27.6 L13.5,-32.3 L15.3,-36.9 L17.1,-41.6 L18.9,-46.3 L20.6,-51.0 L22.3,-55.7 L24.0,-60.4 L25.6,-65.1 L27.2,-69.9 L28.8,-74.6 L30.4,-79.4 L31.9,-84.2 L33.4,-88.9 L34.9,-93.7" stroke="#6f9d5a" stroke-width="3.0" fill="none" stroke-linecap="round"/><g transform="translate(34.9,-93.7) rotate(20.4)"><g transform="scale(1.35)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#f0b9c8"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#f0b9c8"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="#f8d3dd"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tlF)" stroke="#e7a7b8" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><g transform="translate(0,-8) scale(0.6)"><path d="M0 0 C-26 -22 -52 -14 -46 2 C-40 16 -14 8 0 0Z" fill="#81d8d0" stroke="#3a9d94" stroke-width="1.1"/><path d="M0 0 C26 -22 52 -14 46 2 C40 16 14 8 0 0Z" fill="#81d8d0" stroke="#3a9d94" stroke-width="1.1"/><path d="M-2 2 C-12 22 -20 34 -30 44 L-20 46 C-12 34 -4 20 2 4Z" fill="#81d8d0" stroke="#3a9d94" stroke-width=".8"/><path d="M2 2 C10 22 16 34 24 46 L32 42 C22 32 12 18 4 2Z" fill="#81d8d0" stroke="#3a9d94" stroke-width=".8"/><path d="M-20 -6 C-28 -12 -36 -10 -38 -4" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/><ellipse rx="7" ry="6" fill="#81d8d0" stroke="#3a9d94"/></g></svg></div>
+</div>
+
+<style>
+/* ---------- card ---------- */
+.card{position:absolute;inset:0;transform-style:preserve-3d;opacity:0;pointer-events:none;
+  transform:translateY(240px) translateZ(-420px) rotateX(55deg) rotateY(-20deg);transition:transform 1.3s cubic-bezier(.16,1,.3,1),opacity .7s}
+.card.show{opacity:1;pointer-events:auto;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 1.3s cubic-bezier(.16,1,.3,1),opacity .7s}
+.card.live{transition:opacity .7s}
+.card>*{position:absolute}
+.cshadow{left:-30px;right:-30px;top:40px;bottom:-60px;border-radius:50%;background:radial-gradient(closest-side,rgba(38,72,70,.32),rgba(38,72,70,0));transform:translateZ(-160px) translate(calc(var(--sx,0) * 4px),calc(var(--sy,0) * 4px))}
+.edge{inset:0;border-radius:28px}.e1{transform:translateZ(-5px);background:#eef7f4}.e2{transform:translateZ(-10px);background:#d6eee9}.e3{transform:translateZ(-15px);background:#bfe2dc;box-shadow:0 0 0 1px rgba(58,157,148,.25)}
+.cbg{inset:0;border-radius:28px;overflow:hidden;
+  background:repeating-linear-gradient(0deg,rgba(129,216,208,.075) 0 26px,transparent 26px 52px),repeating-linear-gradient(90deg,rgba(129,216,208,.075) 0 26px,transparent 26px 52px),radial-gradient(ellipse 70% 50% at 50% 35%,#fffdf7,#fbf6ea 85%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 -30px 60px rgba(129,216,208,.16)}
+.cbg::before{content:"";position:absolute;inset:22px;border:2px dashed rgba(58,157,148,.4);border-radius:20px}
+.cbg::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) var(--gx,50%),transparent 65%);opacity:.6}
+
+.hello{left:0;right:0;top:22px;text-align:center;font:400 54px/1.2 "Great Vibes",cursive;color:var(--plum);transform:translateZ(80px);clip-path:inset(0 100% 0 0)}
+.pol{left:252px;top:130px;width:360px;height:432px;transform:translateZ(175px) rotate(-4deg);transform-style:preserve-3d}
+.pol-in{position:absolute;inset:0;opacity:0;background:#fff;padding:20px 20px 0;box-shadow:calc(var(--sx,0) * .4px) calc(2px + var(--sy,0) * .4px) 4px rgba(38,72,70,.14),calc(var(--sx,0) * 2.4px) calc(30px + var(--sy,0) * 2.4px) 46px rgba(38,72,70,.26);animation:bob 6s ease-in-out infinite paused}
+@keyframes bob{50%{transform:translateY(-10px) rotate(1deg)}}
+.pol-art{position:relative;width:320px;height:330px;overflow:hidden}
+.pol-art svg{display:block}
+.dev{position:absolute;inset:0;background:linear-gradient(160deg,#fff,#eef7f5);opacity:1}
+.gloss{position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) var(--gx,50%),transparent 70%)}
+.pol .cap{text-align:center;margin-top:14px;font:600 31px "Dancing Script",cursive;color:#2c7a73;opacity:0}
+.tape{width:120px;height:34px;background:repeating-linear-gradient(45deg,rgba(129,216,208,.72) 0 8px,rgba(255,253,248,.85) 8px 16px);box-shadow:0 1px 2px rgba(38,72,70,.15)}
+.t1{left:220px;top:132px;--r:-38deg;transform:translateZ(187px) rotate(-38deg) scaleX(0)}
+.t2{left:518px;top:120px;--r:30deg;transform:translateZ(187px) rotate(30deg) scaleX(0)}
+.bunch{left:516px;top:250px;transform:translateZ(245px) rotate(18deg);transform-origin:50% 90%}
+.bunch>div{transform-origin:50% 92%;animation:sway 5s ease-in-out infinite paused;opacity:0}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+
+.ttl{left:0;right:0;top:584px;text-align:center;transform:translateZ(110px);transform-style:preserve-3d}
+.ttl .s{font:italic 400 18px "Lora",serif;color:var(--plum2);opacity:0}
+.ttl .t{margin-top:2px;font:600 44px/1.15 "Playfair Display",serif;letter-spacing:.12em;color:var(--plum);perspective:600px}
+.ttl .t span{display:inline-block;transform-origin:50% 100%;transform:rotateX(-95deg);opacity:0}
+.ttl .rule{width:160px;height:1px;margin:0 auto;background:linear-gradient(90deg,transparent,#d4b98a,transparent);opacity:0}
+.go .ttl .rule{animation:up .8s 4.2s forwards}
+.ttl .n{margin-top:-2px;font:400 64px/1.1 "Great Vibes",cursive;color:#2c7a73;text-shadow:0 1px 0 #fff,0 6px 18px rgba(212,185,138,.28);clip-path:inset(-20% 100% -30% 0)}
+
+.ticket{left:82px;top:758px;width:700px;height:232px;display:flex;transform:translateZ(130px);transform-origin:50% 0}
+.tshadow{left:110px;top:900px;width:644px;height:110px;border-radius:50%;background:radial-gradient(closest-side,rgba(38,72,70,.22),rgba(38,72,70,0));transform:translateZ(8px) translate(calc(var(--sx,0) * 3px),calc(var(--sy,0) * 3px));opacity:0}
+.go .tshadow{animation:up 1s 3.4s forwards}
+.ticket-w{display:flex;width:100%;height:100%;transform-origin:50% 0;transform:rotateX(-80deg);opacity:0}
+.tk-main,.tk-stub{background:#fff;-webkit-mask:radial-gradient(circle 16px at 0 50%,transparent 15px,#000 16px) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 50%,transparent 15px,#000 16px) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 16px at 0 50%,transparent 15px,#000 16px) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 50%,transparent 15px,#000 16px) right/51% 100% no-repeat}
+.tk-main{flex:1;border-radius:16px 0 0 16px;padding:16px 30px 12px 40px}
+.tk-stub{width:180px;border-radius:0 16px 16px 0;border-left:2px dashed #a8e0d9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#eef9f7;color:inherit;text-decoration:none;transform-origin:0 50%}
+.tk-stub:hover{background:#e6f6f3}
+.row{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid #e8f3f1}
+.row:last-child{border-bottom:0}
+.row .k{width:100px;flex:none;font-size:13px;font-weight:600;letter-spacing:.2em;color:var(--lav)}
+.row .v{font:500 22px "Playfair Display",serif;color:var(--plum)}
+.row .v small{display:block;font:400 15.5px "Be Vietnam Pro",sans-serif;color:#5b6b6a;margin-top:2px}
+.badge{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:20px;background:#fbe3e8;color:#a84f66;font:600 13px "Be Vietnam Pro",sans-serif;vertical-align:4px}
+.tk-stub .lbl{font-size:12px;font-weight:600;letter-spacing:.3em;text-indent:.3em;color:var(--lav)}
+.tk-stub img{width:100px;height:100px;border-radius:8px;background:#fff;padding:4px;border:1px solid #c9ece7;image-rendering:pixelated}
+.tk-stub .sm{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--plum2)}
+
+.foot{left:0;right:0;top:1030px;text-align:center;transform:translateZ(150px);opacity:0}
+.foot .m{font:italic 400 17.5px "Lora",serif;color:#5b6b6a}
+.foot .t{font:400 34px "Great Vibes",cursive;color:#c9677f;margin-top:2px}
+.glint{width:26px;height:26px;opacity:0}
+.glint svg{display:block}
+
+/* staged entrance */
+.go .hello{animation:write 1.6s .2s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.go .pol-in{animation:drop 1.1s .4s cubic-bezier(.2,1.3,.4,1) both,bob 6s 1.6s ease-in-out infinite running}
+@keyframes drop{from{transform:translateY(-260px) rotate(14deg) scale(1.15);opacity:0}to{transform:none;opacity:1}}
+.go .dev{animation:fade 2.6s 1.2s ease-out forwards}
+@keyframes fade{to{opacity:0}}
+.go .pol .cap{animation:up .8s 2.4s ease-out forwards}
+.go .tape{animation:tape .45s cubic-bezier(.3,1.5,.5,1) forwards}
+.go .t1{animation-delay:1.3s}.go .t2{animation-delay:1.45s}
+@keyframes tape{to{transform:translateZ(187px) rotate(var(--r)) scaleX(1)}}
+.go .bunch>div{animation:pop .9s 1.6s cubic-bezier(.2,1.4,.4,1) forwards,sway 5s 2.5s ease-in-out infinite running}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+.go .ttl .s{animation:up .7s 1.8s ease-out forwards}
+.go .ttl .t span{animation:flip .8s cubic-bezier(.2,1.2,.4,1) forwards;animation-delay:calc(2s + var(--i) * 60ms)}
+@keyframes flip{to{transform:none;opacity:1}}
+.go .ttl .n{animation:wname 1.8s 2.7s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes wname{to{clip-path:inset(-20% -5% -30% 0)}}
+@keyframes track{from{opacity:0;letter-spacing:.9em}to{opacity:1;letter-spacing:.38em}}
+.go .ticket-w{animation:unfold 1.1s 3.1s cubic-bezier(.2,1.2,.35,1) forwards}
+@keyframes unfold{to{transform:none;opacity:1}}
+.go .tk-stub{animation:wiggle 1.2s 4.6s ease-in-out}
+@keyframes wiggle{30%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}}
+.go .foot{animation:upz .9s 3.9s ease-out forwards}
+@keyframes upz{from{opacity:0;transform:translateZ(150px) translateY(16px)}to{opacity:1;transform:translateZ(150px)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.go .glint{animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+</style>
+<div class="card" id="card">
+  <div class="cshadow"></div>
+  <div class="edge e3"></div><div class="edge e2"></div><div class="edge e1"></div>
+  <div class="cbg"></div>
+  <div class="hello">Thân mời bạn đến chung vui</div>
+  <div class="pol" id="pol" role="button" tabindex="0" aria-label="Lật ảnh"><div class="flip"><div class="pol-in">
+    <div class="pol-art"><svg width="320" height="330" viewBox="0 0 320 330" aria-hidden="true">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9e3"/><stop offset=".75" stop-color="#eef9f6"/><stop offset="1" stop-color="#fffdf8"/></linearGradient></defs>
+ <rect width="320" height="330" fill="url(#sky)"/>
+ <circle cx="160" cy="146" r="94" fill="#fffdf8" opacity=".75"/>
+ <circle cx="160" cy="146" r="94" fill="none" stroke="#d4b98a" stroke-width="1" opacity=".7"/>
+ <g transform="translate(160,140) rotate(-12)">
+  <path d="M-62 10 L-62 52 Q0 78 62 52 L62 10 L0 34 Z" fill="#26302f"/>
+  <polygon points="0,-36 104,4 0,44 -104,4" fill="#33403f"/>
+  <polygon points="0,-36 104,4 0,44 -104,4" fill="#fff" opacity=".1"/>
+  <circle cx="0" cy="4" r="4" fill="#1d2524"/>
+  <path d="M0 4 Q-60 14 -80 20 L-80 64" fill="none" stroke="#d4b98a" stroke-width="2.6"/>
+  <path d="M-86 62 h12 l3 34 h-18 z" fill="#d4b98a" stroke="#b89a62"/>
+ </g><path d="M54 58 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z" fill="#fff" opacity=".95"/><path d="M268 86 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z" fill="#fff" opacity=".95"/><path d="M246 214 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z" fill="#fff" opacity=".95"/><path d="M72 200 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z" fill="#fff" opacity=".95"/><path d="M196 46 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z" fill="#fff" opacity=".95"/>
+ <g transform="translate(34.0,336.0) rotate(20.0)"><path d="M0 0 C12.2 -22.8 13.4 -53.2 2.4 -76.0 C3.6 -45.6 1.8 -22.8 0 0Z" fill="url(#lfG)"/><path d="M0 0 Q5.5 -41.8 2.4 -76.0" stroke="#4f7f43" stroke-width="1" fill="none"/></g><g transform="translate(34.0,336.0) rotate(-10.0)"><path d="M0 0 C-10.6 -19.9 -11.7 -46.5 -2.1 -66.5 C-3.2 -39.9 -1.6 -19.9 0 0Z" fill="url(#lfG)"/><path d="M0 0 Q-4.8 -36.6 -2.1 -66.5" stroke="#4f7f43" stroke-width="1" fill="none"/></g><path d="M34.0,336.0 L33.2,330.8 L32.4,325.7 L31.6,320.5 L30.7,315.4 L29.8,310.2 L28.8,305.1 L27.7,300.0 L26.6,294.9 L25.5,289.8 L24.3,284.7 L23.0,279.6 L21.8,274.5 L20.4,269.4 L19.0,264.4 L17.6,259.4 L16.1,254.3 L14.6,249.3 L13.0,244.3 L11.4,239.3 L9.7,234.4" stroke="#6f9d5a" stroke-width="1.9" fill="none" stroke-linecap="round"/><g transform="translate(9.7,234.4) rotate(-13.4)"><g transform="scale(0.85)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e98aa5"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e98aa5"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#tpM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tpF)" stroke="#df7f9b" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M34.0,336.0 L35.0,331.9 L36.1,327.7 L37.1,323.6 L38.2,319.4 L39.2,315.3 L40.3,311.1 L41.4,307.0 L42.4,302.9 L43.5,298.7 L44.6,294.6 L45.7,290.4 L46.8,286.3 L47.9,282.2 L49.0,278.0 L50.1,273.9 L51.2,269.8 L52.3,265.7 L53.4,261.5 L54.5,257.4 L55.7,253.3" stroke="#6f9d5a" stroke-width="1.9" fill="none" stroke-linecap="round"/><g transform="translate(55.7,253.3) rotate(14.7)"><g transform="scale(0.85)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#twM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#twF)" stroke="#d9d2b8" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M34.0,336.0 L35.7,333.2 L37.5,330.3 L39.2,327.5 L40.8,324.6 L42.5,321.7 L44.1,318.8 L45.7,315.9 L47.2,312.9 L48.8,310.0 L50.3,307.0 L51.8,304.0 L53.2,301.0 L54.6,298.0 L56.0,295.0 L57.4,292.0 L58.7,288.9 L60.0,285.8 L61.3,282.8 L62.6,279.7 L63.8,276.6" stroke="#6f9d5a" stroke-width="1.9" fill="none" stroke-linecap="round"/><g transform="translate(63.8,276.6) rotate(26.6)"><g transform="scale(0.85)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#f0b9c8"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#f0b9c8"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="#f8d3dd"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tlF)" stroke="#e7a7b8" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><g transform="translate(286.0,336.0) rotate(-20.0)"><path d="M0 0 C-12.2 -22.8 -13.4 -53.2 -2.4 -76.0 C-3.6 -45.6 -1.8 -22.8 0 0Z" fill="url(#lfG)"/><path d="M0 0 Q-5.5 -41.8 -2.4 -76.0" stroke="#4f7f43" stroke-width="1" fill="none"/></g><g transform="translate(286.0,336.0) rotate(10.0)"><path d="M0 0 C10.6 -19.9 11.7 -46.5 2.1 -66.5 C3.2 -39.9 1.6 -19.9 0 0Z" fill="url(#lfG)"/><path d="M0 0 Q4.8 -36.6 2.1 -66.5" stroke="#4f7f43" stroke-width="1" fill="none"/></g><path d="M286.0,336.0 L286.7,330.8 L287.4,325.6 L288.0,320.4 L288.5,315.3 L289.0,310.0 L289.4,304.8 L289.8,299.6 L290.2,294.4 L290.5,289.2 L290.7,284.0 L290.9,278.7 L291.1,273.5 L291.1,268.3 L291.2,263.0 L291.2,257.8 L291.1,252.6 L291.0,247.3 L290.8,242.1 L290.6,236.8 L290.3,231.6" stroke="#6f9d5a" stroke-width="1.9" fill="none" stroke-linecap="round"/><g transform="translate(290.3,231.6) rotate(2.4)"><g transform="scale(0.85)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e98aa5"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e98aa5"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#tpM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tpF)" stroke="#df7f9b" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M286.0,336.0 L284.9,331.9 L283.8,327.7 L282.7,323.6 L281.5,319.5 L280.2,315.4 L279.0,311.3 L277.6,307.3 L276.2,303.2 L274.8,299.2 L273.3,295.2 L271.8,291.2 L270.3,287.2 L268.7,283.2 L267.0,279.2 L265.3,275.3 L263.6,271.4 L261.8,267.5 L259.9,263.6 L258.1,259.7 L256.1,255.9" stroke="#6f9d5a" stroke-width="1.9" fill="none" stroke-linecap="round"/><g transform="translate(256.1,255.9) rotate(-20.4)"><g transform="scale(0.85)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#twM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#twF)" stroke="#d9d2b8" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M286.0,336.0 L284.3,333.2 L282.5,330.3 L280.8,327.5 L279.2,324.6 L277.5,321.7 L275.9,318.8 L274.3,315.9 L272.8,312.9 L271.2,310.0 L269.7,307.0 L268.3,304.0 L266.8,301.0 L265.4,298.0 L264.0,295.0 L262.6,291.9 L261.3,288.9 L260.0,285.8 L258.7,282.7 L257.5,279.6 L256.3,276.5" stroke="#6f9d5a" stroke-width="1.9" fill="none" stroke-linecap="round"/><g transform="translate(256.3,276.5) rotate(-26.6)"><g transform="scale(0.85)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#f0b9c8"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#f0b9c8"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="#f8d3dd"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tlF)" stroke="#e7a7b8" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g>
+ <text x="160" y="36" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="600" font-size="15" letter-spacing="6" fill="#2c7a73">CLASS OF 2027</text></svg><div class="dev"></div><div class="gloss"></div></div>
+    <div class="cap">Mai Phương tốt nghiệp rồi!</div>
+  </div><div class="pol-back"><div class="pb-in"><b>Gửi mọi người,</b><p>Cảm ơn vì đã luôn ở bên Mai Phương suốt những năm tháng đại học. Hẹn gặp nhau chiều Chủ Nhật, 17/01 nhé!</p><i>Mai Phương</i><small>chạm để lật lại</small></div></div></div></div>
+  <div class="tape t1"></div><div class="tape t2"></div>
+  <div class="bunch"><div><svg aria-hidden="true" width="300" height="340" viewBox="-150 -270 300 340"><g transform="scale(1.05)"><path d="M-118 -150 C-90 -200 -40 -215 -6 -205 L0 34 Z" fill="url(#wrapP)" stroke="#e9a3b6" stroke-width="1"/><path d="M118 -150 C90 -200 40 -215 6 -205 L0 34 Z" fill="#f6c4d0" stroke="#e9a3b6" stroke-width="1"/><path d="M-96 -186 L-6 -150 L-100 -120Z" fill="#fff" opacity=".55"/><g transform="translate(-6.0,0.0) rotate(-30.0)"><path d="M0 0 C-24.0 -45.0 -26.4 -105.0 -4.8 -150.0 C-7.2 -90.0 -3.6 -45.0 0 0Z" fill="url(#lfG)"/><path d="M0 0 Q-10.8 -82.5 -4.8 -150.0" stroke="#4f7f43" stroke-width="1" fill="none"/></g><g transform="translate(6.0,0.0) rotate(32.0)"><path d="M0 0 C22.4 -42.0 24.6 -98.0 4.5 -140.0 C6.7 -84.0 3.4 -42.0 0 0Z" fill="url(#lfG)"/><path d="M0 0 Q10.1 -77.0 4.5 -140.0" stroke="#4f7f43" stroke-width="1" fill="none"/></g><g transform="translate(0.0,0.0) rotate(-12.0)"><path d="M0 0 C-19.2 -36.0 -21.1 -84.0 -3.8 -120.0 C-5.8 -72.0 -2.9 -36.0 0 0Z" fill="url(#lfG)"/><path d="M0 0 Q-8.6 -66.0 -3.8 -120.0" stroke="#4f7f43" stroke-width="1" fill="none"/></g><g transform="translate(0.0,0.0) rotate(14.0)"><path d="M0 0 C20.0 -37.5 22.0 -87.5 4.0 -125.0 C6.0 -75.0 3.0 -37.5 0 0Z" fill="url(#lfG)"/><path d="M0 0 Q9.0 -68.8 4.0 -125.0" stroke="#4f7f43" stroke-width="1" fill="none"/></g><path d="M0.0,0.0 L-1.3,-9.4 L-2.4,-18.8 L-3.5,-28.3 L-4.4,-37.7 L-5.3,-47.2 L-6.0,-56.7 L-6.7,-66.2 L-7.2,-75.7 L-7.6,-85.2 L-8.0,-94.7 L-8.2,-104.2 L-8.3,-113.7 L-8.3,-123.2 L-8.2,-132.7 L-8.0,-142.3 L-7.6,-151.8 L-7.2,-161.3 L-6.7,-170.9 L-6.1,-180.4 L-5.3,-189.9" stroke="#6f9d5a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="translate(-5.3,-189.9) rotate(-1.6)"><g transform="scale(1.12)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e98aa5"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e98aa5"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#tpM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tpF)" stroke="#df7f9b" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M0.0,0.0 L0.3,-9.1 L0.4,-18.2 L0.5,-27.3 L0.5,-36.4 L0.3,-45.5 L0.1,-54.6 L-0.3,-63.7 L-0.7,-72.8 L-1.3,-81.9 L-1.9,-91.0 L-2.7,-100.1 L-3.6,-109.1 L-4.5,-118.2 L-5.6,-127.3 L-6.7,-136.3 L-8.0,-145.4 L-9.4,-154.4 L-10.8,-163.4 L-12.4,-172.5 L-14.1,-181.5" stroke="#6f9d5a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="translate(-14.1,-181.5) rotate(-4.4)"><g transform="scale(1.12)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#f0b9c8"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#f0b9c8"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="#f8d3dd"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tlF)" stroke="#e7a7b8" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M0.0,0.0 L-2.7,-8.3 L-5.4,-16.6 L-8.2,-24.9 L-11.0,-33.2 L-13.8,-41.5 L-16.6,-49.8 L-19.4,-58.1 L-22.3,-66.4 L-25.2,-74.6 L-28.0,-82.9 L-31.0,-91.1 L-33.9,-99.4 L-36.9,-107.6 L-39.8,-115.8 L-42.8,-124.1 L-45.8,-132.3 L-48.9,-140.5 L-51.9,-148.7 L-55.0,-156.9 L-58.1,-165.1" stroke="#6f9d5a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="translate(-58.1,-165.1) rotate(-19.4)"><g transform="scale(1.12)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#twM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#twF)" stroke="#d9d2b8" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M0.0,0.0 L1.8,-8.4 L3.4,-16.9 L5.0,-25.3 L6.6,-33.8 L8.0,-42.2 L9.4,-50.7 L10.7,-59.2 L11.9,-67.8 L13.1,-76.3 L14.2,-84.8 L15.2,-93.4 L16.1,-101.9 L17.0,-110.5 L17.7,-119.1 L18.5,-127.7 L19.1,-136.3 L19.6,-144.9 L20.1,-153.5 L20.5,-162.1 L20.9,-170.7" stroke="#6f9d5a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="translate(20.9,-170.7) rotate(7.0)"><g transform="scale(1.12)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e98aa5"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e98aa5"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#tpM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tpF)" stroke="#df7f9b" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M0.0,0.0 L3.0,-7.4 L5.9,-14.9 L8.7,-22.4 L11.5,-29.8 L14.3,-37.4 L17.0,-44.9 L19.6,-52.5 L22.2,-60.0 L24.7,-67.6 L27.1,-75.3 L29.5,-82.9 L31.9,-90.6 L34.1,-98.2 L36.4,-105.9 L38.5,-113.6 L40.6,-121.4 L42.7,-129.1 L44.7,-136.9 L46.6,-144.7 L48.5,-152.5" stroke="#6f9d5a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="translate(48.5,-152.5) rotate(17.6)"><g transform="scale(1.12)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#twM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#twF)" stroke="#d9d2b8" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M0.0,0.0 L-3.7,-6.5 L-7.5,-13.0 L-11.2,-19.5 L-14.9,-26.1 L-18.6,-32.6 L-22.2,-39.1 L-25.9,-45.7 L-29.5,-52.2 L-33.1,-58.8 L-36.7,-65.4 L-40.3,-72.0 L-43.9,-78.6 L-47.5,-85.2 L-51.0,-91.8 L-54.5,-98.4 L-58.0,-105.0 L-61.5,-111.7 L-65.0,-118.3 L-68.5,-125.0 L-71.9,-131.6" stroke="#6f9d5a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="translate(-71.9,-131.6) rotate(-28.7)"><g transform="scale(1.12)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e98aa5"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e98aa5"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#tpM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tpF)" stroke="#df7f9b" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M0.0,0.0 L3.7,-5.9 L7.4,-11.9 L11.1,-17.8 L14.8,-23.8 L18.4,-29.8 L22.1,-35.7 L25.7,-41.7 L29.4,-47.7 L33.0,-53.7 L36.6,-59.7 L40.2,-65.7 L43.8,-71.7 L47.4,-77.7 L50.9,-83.7 L54.5,-89.7 L58.1,-95.8 L61.6,-101.8 L65.1,-107.9 L68.7,-113.9 L72.2,-120.0" stroke="#6f9d5a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="translate(72.2,-120.0) rotate(31.0)"><g transform="scale(1.12)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e98aa5"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e98aa5"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#tpM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tpF)" stroke="#df7f9b" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M0.0,0.0 L-2.4,-5.5 L-4.8,-11.0 L-7.2,-16.5 L-9.6,-22.0 L-12.0,-27.5 L-14.3,-33.0 L-16.6,-38.6 L-18.9,-44.1 L-21.2,-49.7 L-23.5,-55.2 L-25.7,-60.8 L-28.0,-66.3 L-30.2,-71.9 L-32.4,-77.5 L-34.6,-83.1 L-36.7,-88.7 L-38.9,-94.3 L-41.0,-99.9 L-43.1,-105.5 L-45.2,-111.2" stroke="#6f9d5a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="translate(-45.2,-111.2) rotate(-22.1)"><g transform="scale(1.12)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e9e3cf"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#twM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#twF)" stroke="#d9d2b8" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M0.0,0.0 L2.6,-5.3 L5.1,-10.6 L7.6,-16.0 L10.0,-21.4 L12.4,-26.8 L14.8,-32.2 L17.1,-37.6 L19.4,-43.0 L21.7,-48.5 L23.9,-54.0 L26.0,-59.5 L28.1,-65.0 L30.2,-70.5 L32.3,-76.0 L34.3,-81.6 L36.2,-87.2 L38.1,-92.8 L40.0,-98.4 L41.8,-104.0 L43.6,-109.6" stroke="#6f9d5a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="translate(43.6,-109.6) rotate(21.7)"><g transform="scale(1.12)"><path d="M0 0 C-13 -2 -15 -22 -9 -32 C-5 -24 -1 -14 0 0Z" fill="#e98aa5"/><path d="M0 0 C13 -2 15 -22 9 -32 C5 -24 1 -14 0 0Z" fill="#e98aa5"/><path d="M0 -2 C-8 -12 -6 -28 0 -35 C6 -28 8 -12 0 -2Z" fill="url(#tpM)"/><path d="M0 3 C-12 1 -13 -19 -7 -30 C-3 -24 3 -24 7 -30 C13 -19 12 1 0 3Z" fill="url(#tpF)" stroke="#df7f9b" stroke-width=".6"/><path d="M-5 -4 C-8 -12 -7 -20 -4 -25 C-4 -17 -3 -10 -5 -4Z" fill="#ffffff" opacity=".85"/></g></g><path d="M-104 -70 C-60 -40 60 -40 104 -76 L14 40 L-14 40 Z" fill="#ffffff" opacity=".78" stroke="#f1d5dc" stroke-width="1"/><path d="M-80 -58 L-6 30 M-40 -46 L-2 30 M40 -46 L4 30 M80 -60 L8 30" stroke="#f3dbe1" stroke-width="1" opacity=".9"/><path d="M-70 -44 C-30 -10 30 -10 76 -50 L40 -30 C10 -12 -14 -12 -44 -28Z" fill="#fbe1e7" opacity=".7"/><g transform="translate(0,18)"><path d="M0 0 C-28 -26 -60 -16 -52 4 C-44 20 -16 10 0 0Z" fill="#f4a9bc" stroke="#de8199" stroke-width="1.1"/><path d="M0 0 C28 -26 60 -16 52 4 C44 20 16 10 0 0Z" fill="#f4a9bc" stroke="#de8199" stroke-width="1.1"/><path d="M-2 2 C-14 26 -22 40 -34 54 L-23 56 C-14 42 -5 24 2 4Z" fill="#f2a0b5"/><path d="M2 2 C12 26 18 40 28 56 L37 51 C25 40 14 22 4 2Z" fill="#ec95ab"/><path d="M-24 -8 C-34 -14 -44 -12 -46 -4" stroke="#fff" stroke-width="1.6" fill="none" opacity=".75"/><ellipse rx="8" ry="7" fill="#f4a9bc" stroke="#de8199"/></g></g></svg></div></div>
+  <div class="ttl">
+    <div class="s">đến dự</div>
+    <div class="t" id="ttl" aria-label="Lễ Tốt Nghiệp">LỄ TỐT NGHIỆP</div>
+    <div class="n">Nguyễn Mai Phương</div><div class="rule"></div>
+  </div>
+  <div class="tshadow"></div>
+  <div class="tshadow"></div>
+  <div class="tshadow"></div>
+  <div class="tshadow"></div>
+  <div class="ticket"><div class="ticket-w">
+    <div class="tk-main">
+      <div class="row"><div class="k">NGÀY</div><div class="v">Chủ Nhật, 17 · 01 · 2027<span class="badge" id="count" hidden></span></div></div>
+      <div class="row"><div class="k">THỜI GIAN</div><div class="v">Buổi chiều</div></div>
+      <div class="row"><div class="k">ĐỊA ĐIỂM</div><div class="v">Đại học Hoa Sen<small>Cơ sở Thành Thái · 7/1 Thành Thái,<br>P. Diên Hồng</small></div></div>
+    </div>
+    <a class="tk-stub" href="https://maps.google.com/?cid=5739967011403123724" target="_blank" rel="noopener">
+      <div class="lbl">VÉ MỜI</div><img src="data:image/png;base64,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" alt="Mã QR chỉ đường đến Đại học Hoa Sen"><div class="sm">QUÉT CHỈ ĐƯỜNG</div>
+    </a>
+  </div></div>
+  <div class="foot"><div class="m">Sự hiện diện của mọi người là niềm vinh hạnh của con/em/mình</div><div class="t">Rất hân hạnh được đón tiếp!</div></div>
+  <div class="glint" style="left:196px;top:520px;transform:translateZ(330px);animation-delay:.3s"><svg viewBox="0 0 20 20" width="26" height="26"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z" fill="#fff" stroke="#d4b98a" stroke-width=".8"/></svg></div>
+  <div class="glint" style="left:640px;top:200px;transform:translateZ(330px);animation-delay:1.4s"><svg viewBox="0 0 20 20" width="26" height="26"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z" fill="#fff" stroke="#d4b98a" stroke-width=".8"/></svg></div>
+  <div class="glint" style="left:120px;top:700px;transform:translateZ(240px);animation-delay:2.2s"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z" fill="#fff" stroke="#d4b98a" stroke-width=".8"/></svg></div>
+  <div class="glint" style="left:730px;top:640px;transform:translateZ(280px);animation-delay:.9s"><svg viewBox="0 0 20 20" width="22" height="22"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z" fill="#fff" stroke="#d4b98a" stroke-width=".8"/></svg></div>
+</div>
+
+</div><div class="introbot" id="introBot"><button class="tap" id="openBtn" type="button">Chạm để mở thiệp</button></div></div>
+
+<style>
+.introbot{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:7}
+.introbot.hide{display:none}
+.acts.hide{display:none}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;position:relative;z-index:6;animation:up .8s 4.2s ease-out both}
+.acts a,.acts button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:24px;border:1px solid rgba(58,157,148,.45);background:rgba(255,255,255,.75);color:var(--plum);font:600 15px "Be Vietnam Pro",sans-serif;text-decoration:none;cursor:pointer}
+.acts a:first-child{background:#2c7a73;color:#fff;border-color:#2c7a73}
+.acts a:focus-visible,.acts button:focus-visible{outline:3px solid var(--lav2);outline-offset:3px}
+.acts svg{width:18px;height:18px}
+</style>
+<nav class="acts hide" id="acts">
+  <a href="https://maps.google.com/?cid=5739967011403123724" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>Chỉ đường</a>
+  <a id="cal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lưu vào lịch</a>
+  <button type="button" id="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Xem lại</button>
+</nav>
+</main>
+<style>
+/* ---------- interactions ---------- */
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.4,.4,1);transform:translateZ(var(--lift,0px)) rotateY(var(--fy,0deg))}
+.pol{cursor:pointer}
+.pol:hover{--lift:46px}
+.pol.flipped{--fy:180deg}
+.pol-in{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pol-back{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffdf8;padding:20px;
+  box-shadow:0 26px 44px rgba(38,72,70,.25);background-image:repeating-linear-gradient(0deg,transparent 0 33px,#e3f1ee 33px 34px)}
+.pb-in{height:100%;border:1.5px dashed #a8e0d9;border-radius:6px;padding:28px 22px;display:flex;flex-direction:column;text-align:left}
+.pb-in b{font:600 34px "Dancing Script",cursive;color:#2c7a73}
+.pb-in p{margin:12px 0 0;font:600 25px/1.55 "Dancing Script",cursive;color:#2b3638}
+.pb-in i{margin-top:auto;align-self:flex-end;font:400 44px "Great Vibes",cursive;color:#c9677f;font-style:normal}
+.pb-in small{align-self:center;margin-top:6px;font:500 13px "Be Vietnam Pro",sans-serif;letter-spacing:.14em;color:#3a9d94}
+/* the whole scene leans forward when you hover the card */
+.pol,.bunch,.ticket,.ttl,.hello{transition:translate .7s cubic-bezier(.2,1,.3,1)}
+.card.live:hover .pol{translate:0 0 40px}.card.live:hover .bunch{translate:0 0 80px}.card.live:hover .ticket{translate:0 0 30px}.card.live:hover .ttl{translate:0 0 24px}
+/* bouquet */
+.bunch{cursor:pointer}
+.bunch:hover>div{animation-duration:1.6s!important}
+.bunch.bounce>div>svg{animation:bounce .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bounce{30%{transform:scale(1.12) rotate(-4deg)}60%{transform:scale(.96) rotate(2deg)}}
+/* title letters hop on hover */
+.ttl .t span{transition:translate .35s cubic-bezier(.3,1.8,.5,1),color .3s}
+.ttl .t span:hover{translate:0 -14px;color:#c9677f}
+.ttl .n{transition:text-shadow .4s}
+.ttl .n:hover{text-shadow:0 1px 0 #fff,0 0 22px rgba(212,185,138,.9),0 0 40px rgba(244,169,188,.5)}
+/* tapes peel a little */
+.tape{transition:translate .3s,box-shadow .3s}
+.tape:hover{translate:0 -6px;box-shadow:0 8px 10px rgba(38,72,70,.18)}
+/* ticket lifts, stub tears */
+.ticket-w{transition:translate .4s cubic-bezier(.2,1.4,.4,1)}
+.ticket:hover .ticket-w{translate:0 -10px}
+.tk-stub{transition:rotate .35s cubic-bezier(.3,1.6,.5,1),translate .35s}
+.tk-stub:hover{rotate:4deg;translate:6px 0}
+.tk-stub.tear{animation:tear .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes tear{35%{rotate:12deg;translate:26px 10px}100%{rotate:0deg;translate:0 0}}
+.go .badge{animation:beat 1.8s ease-in-out 4.6s infinite}
+@keyframes beat{0%,100%{scale:1}50%{scale:1.1}}
+.acts a,.acts button{transition:translate .25s,box-shadow .25s}
+.acts a:hover,.acts button:hover{translate:0 -3px;box-shadow:0 10px 20px rgba(38,72,70,.18)}
+.toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));translate:-50% -30px;opacity:0;z-index:9;padding:10px 18px;border-radius:24px;
+  background:rgba(43,54,56,.88);color:#fff;font:500 14px "Be Vietnam Pro",sans-serif;transition:opacity .5s,translate .5s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;translate:-50% 0}
+</style>
+<div class="toast" id="toast">Chạm ảnh, bó hoa, tấm vé để xem bất ngờ</div>
+<canvas id="front"></canvas>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const world = $('world'), fit = $('fit'), card = $('card'), env = $('env');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* fit the 864x1152 design to the screen */
+function size() {
+  const s = Math.min((innerWidth - 56) / 864, (innerHeight - 100) / 1300, 1);
+  $('acts').style.marginTop = Math.round(120 * s) + 'px';
+  world.style.transform = `scale(${s})`;
+  fit.style.width = 864 * s + 'px';
+  fit.style.height = 1152 * s + 'px';
+  $('introBot').style.top = 850 * s + 'px';
+}
+addEventListener('resize', size); size();
+
+/* title letters for the flip */
+const t = $('ttl');
+t.innerHTML = [...t.textContent].map((c, i) => `<span style="--i:${i}${c === ' ' ? ';width:.35em' : ''}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+
+/* countdown (local dates) */
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const days = Math.round((new Date(2027, 0, 17) - today) / 864e5);
+const cnt = $('count');
+if (days > 0) { cnt.textContent = `còn ${days} ngày`; cnt.hidden = false; }
+else if (days === 0) { cnt.textContent = 'hôm nay'; cnt.hidden = false; }
+
+/* calendar link (all day, time to be announced) */
+$('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+  + '&text=' + encodeURIComponent('Lễ Tốt Nghiệp của Nguyễn Mai Phương')
+  + '&dates=20270117/20270118'
+  + '&details=' + encodeURIComponent('Buổi chiều, Chủ Nhật 17/01/2027')
+  + '&location=' + encodeURIComponent('Đại học Hoa Sen, Cơ sở Thành Thái, 7/1 Thành Thái, P. Diên Hồng');
+
+
+/* ---------- interactions ---------- */
+const burst = [];
+const pcols = ['#f7b3c5', '#ec8aa6', '#fde4ea', '#fffdf6', '#f4a9bc', '#81d8d0', '#d4b98a'];
+function petals(x0, y0, n, power) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.283, v = (2 + Math.random() * 6) * power;
+    burst.push({ x: x0, y: y0, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3 * power, r: 3 + Math.random() * 6, a: Math.random() * 6, va: (Math.random() - .5) * .3,
+      c: pcols[Math.random() * pcols.length | 0], life: 110 + Math.random() * 60, star: Math.random() < .2 });
+  }
+}
+function drawBurst(x) {
+  for (let i = burst.length - 1; i >= 0; i--) {
+    const p = burst[i];
+    p.vy += .14; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.a += p.va; p.life--;
+    if (p.life <= 0) { burst.splice(i, 1); continue; }
+    x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.globalAlpha = Math.min(1, p.life / 40); x.fillStyle = p.c;
+    if (p.star) star(x, p.r); else { x.beginPath(); x.ellipse(0, 0, p.r * .6, p.r, 0, 0, 6.283); x.fill(); }
+    x.restore();
+  }
+}
+const pol = $('pol');
+const flip = () => { pol.classList.toggle('flipped'); };
+pol.addEventListener('click', e => { e.stopPropagation(); flip(); petals(e.clientX, e.clientY, 14, .6); });
+pol.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+const bunchEl = document.querySelector('.bunch');
+bunchEl.addEventListener('click', e => {
+  e.stopPropagation(); petals(e.clientX, e.clientY, 46, 1);
+  bunchEl.classList.remove('bounce'); void bunchEl.offsetWidth; bunchEl.classList.add('bounce');
+});
+const stub = document.querySelector('.tk-stub');
+stub.addEventListener('click', () => { stub.classList.remove('tear'); void stub.offsetWidth; stub.classList.add('tear'); });
+card.addEventListener('click', e => { if (!card.classList.contains('live') || e.target.closest('a,button,.pol,.bunch')) return; petals(e.clientX, e.clientY, 18, .55); });
+/* a soft trail of sparkles behind the mouse */
+let lastTrail = 0;
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || !card.classList.contains('live')) return;
+  const n = performance.now(); if (n - lastTrail < 45) return; lastTrail = n;
+  burst.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * 1.2, vy: -.4 - Math.random() * .6, r: 2 + Math.random() * 3, a: 0, va: .05, c: Math.random() < .5 ? '#f7b3c5' : '#d4b98a', life: 45, star: true });
+});
+/* show the tip once the card has settled */
+const tipShown = () => { const t = $('toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 5200); };
+
+/* open sequence */
+let opened = false;
+const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+async function open() {
+  if (opened) return; opened = true;
+  try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().catch(() => {}); } catch (e) {}
+  $('introTop').classList.add('hide'); $('introBot').classList.add('hide');
+  env.classList.add('opening');
+  await wait(650); env.classList.add('lifted');
+  await wait(900); env.classList.add('leaving');
+  await wait(250); card.classList.add('show');
+  await wait(500); card.classList.add('go');
+  $('acts').classList.remove('hide');
+  await wait(1100); card.classList.add('live');
+  setTimeout(tipShown, reduce ? 0 : 3600);
+}
+$('openBtn').addEventListener('click', open);
+env.addEventListener('click', open);
+
+$('replay').addEventListener('click', async () => {
+  card.classList.remove('go', 'live');
+  void card.offsetWidth;
+  card.classList.add('go');
+  setTimeout(() => card.classList.add('live'), 50);
+});
+
+/* tilt: pointer, with a slow idle sway */
+let tx = 0, ty = 0, rx = 0, ry = 0, last = -1e9;
+addEventListener('pointermove', e => {
+  tx = (e.clientY / innerHeight - .5) * -20;
+  ty = (e.clientX / innerWidth - .5) * 28;
+  last = performance.now();
+});
+addEventListener('pointerleave', () => last = -1e9);
+/* phones: tilt by holding the phone at an angle */
+const clamp = (v, a) => Math.max(-a, Math.min(a, v));
+addEventListener('deviceorientation', e => {
+  if (e.beta == null) return;
+  tx = clamp((e.beta - 45) * -.7, 22); ty = clamp(e.gamma * .9, 30); last = performance.now();
+});
+
+/* falling tulip buds + sparkles on two canvases (behind and in front) */
+const cv = [$('back'), $('front')].map(c => ({ c, x: c.getContext('2d') }));
+let W = 0, H = 0, dpr = 1;
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  for (const { c, x } of cv) { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+}
+addEventListener('resize', resize); resize();
+const cols = ['#f4c3cd', '#efb3c0', '#fbe3e8', '#fffaf3', '#a8e0d9', '#ffffff'];
+const mk = front => {
+  const z = front ? .75 + Math.random() * .25 : Math.random() * .65;
+  return { front, z, x: Math.random() * W, y: Math.random() * H - H, r: 2 + z * 7, v: .25 + z * .9, a: Math.random() * 6.28,
+    w: (Math.random() - .5) * .02, sw: Math.random() * 6.28, c: cols[Math.random() * cols.length | 0], star: Math.random() < .22 };
+};
+const parts = [...Array(46)].map(() => mk(false)).concat([...Array(12)].map(() => mk(true)));
+
+function star(x, r) {
+  x.beginPath();
+  for (let i = 0; i < 8; i++) { const q = i * Math.PI / 4, l = i % 2 ? r * .3 : r; x.lineTo(Math.cos(q) * l, Math.sin(q) * l); }
+  x.closePath(); x.fill();
+}
+function frame(now) {
+  /* tilt easing */
+  const idle = now - last > 2500;
+  const gx = idle ? Math.sin(now / 1700) * 7 : tx, gy = idle ? Math.sin(now / 2300) * 11 : ty;
+  rx += (gx - rx) * .06; ry += (gy - ry) * .06;
+  card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+  card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+  card.style.setProperty('--gx', (50 + ry * 3).toFixed(1) + '%');
+  card.style.setProperty('--sx', (-ry * 1.6).toFixed(2));
+  card.style.setProperty('--sy', (rx * 1.6).toFixed(2));
+
+  for (const { x } of cv) x.clearRect(0, 0, W, H);
+  for (const p of parts) {
+    p.y += p.v; p.sw += .012; p.a += p.w;
+    const px = p.x + Math.sin(p.sw) * 18 * p.z + ry * p.z * 3, py = p.y - rx * p.z * 3;
+    if (p.y > H + 20) { Object.assign(p, mk(p.front), { y: -20 }); }
+    const x = cv[p.front ? 1 : 0].x;
+    x.save(); x.translate(px, py); x.rotate(p.a);
+    x.globalAlpha = p.front ? .85 : .35 + p.z * .6;
+    x.fillStyle = p.c;
+    if (p.star) { x.fillStyle = '#fff'; star(x, p.r * 1.1); }
+    else { x.beginPath(); x.ellipse(0, 0, p.r * .55, p.r, 0, 0, 6.283); x.fill();
+      x.globalAlpha *= .5; x.fillStyle = '#fff'; x.beginPath(); x.ellipse(-p.r * .15, -p.r * .3, p.r * .15, p.r * .35, 0, 0, 6.283); x.fill(); }
+    x.restore();
+  }
+  drawBurst(cv[1].x);
+  requestAnimationFrame(frame);
+}
+if (reduce) { open(); } else requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
